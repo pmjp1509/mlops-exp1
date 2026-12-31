@@ -38,4 +38,4 @@ def test_model_meets_accuracy_threshold():
         random_state=42, stratify=iris.target
     )
     score = accuracy_score(y_test, model.predict(X_test))
-    assert score >= 1.01
+    assert score >= 0.80
