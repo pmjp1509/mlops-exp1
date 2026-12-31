@@ -1,1 +1,4 @@
-Message: Edited on main branch.
+Message: Both edits have been reviewed and combined.
+
+Main branch edit: Edited on main branch.
+Feature branch edit: Edited on feature branch.
