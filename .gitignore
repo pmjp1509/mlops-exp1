@@ -14,3 +14,7 @@ env/
 # OS/editor files
 .DS_Store
 .vscode/
+
+# Generated ML model artifacts (uploaded separately by GitHub Actions)
+mlops-ml-project/artifacts/
+mlops-end-to-end/artifacts/
