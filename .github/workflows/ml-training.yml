@@ -1,0 +1,47 @@
+name: Iris model training
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  train-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: mlops-ml-project/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r mlops-ml-project/requirements.txt
+
+      - name: Train model
+        run: python mlops-ml-project/src/train.py
+
+      - name: Validate model
+        working-directory: mlops-ml-project
+        run: python -m pytest tests/test_model.py -v
+
+      - name: Sample prediction
+        run: python mlops-ml-project/src/predict.py
+
+      - name: Upload model and metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: iris-model-and-metrics
+          path: |
+            mlops-ml-project/artifacts/iris_model.joblib
+            mlops-ml-project/artifacts/metrics.json
+          retention-days: 7
